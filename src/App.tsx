@@ -182,7 +182,7 @@ function HomePage() {
         <div className="hero-content">
           <p className="eyebrow">CREATIVE STRATEGY · SOCIAL MEDIA · BRAND STORYTELLING</p>
           <div className="hero-heading-row">
-            <h1>Hi, I’m <span>Brandy Social SAE.</span><br /><span className="gradient-text">I create thoughtful brand stories.</span></h1>
+            <h1>Hi, I’m <span>Brandy Social SAE.</span> <span className="gradient-text">I create thoughtful brand stories.</span></h1>
             <button
               className="hero-avatar-button"
               type="button"

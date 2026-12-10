@@ -84,10 +84,10 @@ it. Add only media approved for public display to this site.
 | 🦀 Rust | 12.5% | 0.8% | 1 | `.rs` | [Open](./starters/rust/README.md) |
 | 🐹 Go | 12.5% | 0.7% | 2 | `.go` | [Open](./starters/go/README.md) |
 | 🐍 Python | 12.5% | 1.7% | 4 | `.py` | [Open](./starters/python/README.md) |
-| 🔷 TypeScript | 12.5% | 57.4% | 33 | `.ts, .tsx` | [Open](./starters/typescript/README.md) |
-| ⚡ JavaScript | 12.5% | 9.4% | 6 | `.js, .mjs, .cjs` | [Open](./starters/javascript/README.md) |
+| 🔷 TypeScript | 12.5% | 56.9% | 33 | `.ts, .tsx` | [Open](./starters/typescript/README.md) |
+| ⚡ JavaScript | 12.5% | 9.2% | 6 | `.js, .mjs, .cjs` | [Open](./starters/javascript/README.md) |
 | 🗃️ SQL | 12.5% | 0.9% | 6 | `.sql` | [Open](./starters/sql/README.md) |
-| 🎨 CSS | 12.5% | 28.5% | 6 | `.css` | [Open](./starters/css/README.md) |
+| 🎨 CSS | 12.5% | 29.2% | 7 | `.css` | [Open](./starters/css/README.md) |
 | 🌐 HTML | 12.5% | 0.6% | 2 | `.html, .htm` | [Open](./starters/html/README.md) |
 <!-- language-metrics:end -->
 
