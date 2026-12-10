@@ -16,8 +16,10 @@
     "generate:language-metrics": "node scripts/generate-language-metrics.mjs"
   },
   "dependencies": {
+    "@eco/browser-preferences": "https://codeload.github.com/simoouahbiGHALINOA/eco-browser-preferences/tar.gz/c0700fd06a691a19b41e9d3a736fe3289a29f1e1",
     "@react-three/drei": "^9.122.0",
     "@react-three/fiber": "^8.18.0",
+    "eco-monorepo": "file:..",
     "lucide-react": "^0.460.0",
     "react": "18.3.1",
     "react-dom": "18.3.1",
@@ -29,6 +31,7 @@
     "@types/react-dom": "18.3.1",
     "@types/three": "0.182.0",
     "@vitejs/plugin-react": "^4.3.4",
+    "sass": "^1.108.2",
     "typescript": "^5.9.3",
     "vite": "^6.0.7"
   }

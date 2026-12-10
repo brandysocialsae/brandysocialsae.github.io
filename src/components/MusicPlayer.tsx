@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Music2, Pause, Play, Plus, Share2, Shuffle, SkipBack, SkipForward, Square, Trash2, Upload, Volume2, VolumeX, X } from 'lucide-react';
+import { ECO_STORAGE_KEYS, readEcoCookie, readEcoIntegerCookie, setEcoCookie } from '../clientStorage';
 import { PUBLIC_PLAYLIST } from '../music/playlist';
 import { addDeviceTracks, chooseAudioFiles, readDeviceTracks, removeDeviceTrack, type StoredDeviceTrack } from '../music/library';
 import {
@@ -213,8 +214,8 @@ function ConfiguredMusicPlayer() {
   const [recordLogoColor, setRecordLogoColor] = useState<RecordLogoColor>(() => readRecordLogoColor(DEFAULT_RECORD_LOGO_COLOR));
   const [isReady, setIsReady] = useState(false);
   const [needsResume, setNeedsResume] = useState(false);
-  const [volumePercent, setVolumePercent] = useState(100);
-  const [isMuted, setIsMuted] = useState(false);
+  const [volumePercent, setVolumePercent] = useState(() => readEcoIntegerCookie(ECO_STORAGE_KEYS.cookieMusicVolume, 0, 200) ?? 100);
+  const [isMuted, setIsMuted] = useState(() => readEcoCookie(ECO_STORAGE_KEYS.cookieMusicMuted) === 'true');
   const [syncPairing, setSyncPairing] = useState<MusicSyncPairing | null>(readMusicSyncCode);
   const [pendingPairing, setPendingPairing] = useState<MusicSyncPairing | null>(null);
   const [syncCodeInput, setSyncCodeInput] = useState('');
@@ -226,21 +227,7 @@ function ConfiguredMusicPlayer() {
   const syncConnection = useRef<MusicSyncConnection | null>(null);
 
   useEffect(() => {
-    const openMusicLibrary = () => {
-      setIsOpen(true);
-      if (musicTutorialSeen.current) return;
-      try {
-        if (window.localStorage.getItem('eco-starter:music-tutorial-v1')) {
-          musicTutorialSeen.current = true;
-          return;
-        }
-        window.localStorage.setItem('eco-starter:music-tutorial-v1', 'seen');
-      } catch {
-        // Keep the tutorial available for this visit when browser storage is disabled.
-      }
-      musicTutorialSeen.current = true;
-      setShowMusicTutorial(true);
-    };
+    const openMusicLibrary = () => setIsOpen(true);
     window.addEventListener('eco:open-music-library', openMusicLibrary);
     return () => window.removeEventListener('eco:open-music-library', openMusicLibrary);
   }, []);
@@ -248,11 +235,9 @@ function ConfiguredMusicPlayer() {
   const syncOwnerRef = useRef<string | null>(null);
   const playFromSyncRef = useRef<() => void>(() => {});
   const [useNativePlayback, setUseNativePlayback] = useState(false);
-  const [isShuffleEnabled, setIsShuffleEnabled] = useState(false);
+  const [isShuffleEnabled, setIsShuffleEnabled] = useState(() => readEcoCookie(ECO_STORAGE_KEYS.cookieMusicShuffle) === 'true');
   const [isOpen, setIsOpen] = useState(false);
   const [activeLibraryTab, setActiveLibraryTab] = useState<'playlist' | 'add' | 'share'>('playlist');
-  const [showMusicTutorial, setShowMusicTutorial] = useState(false);
-  const musicTutorialSeen = useRef(false);
   const [message, setMessage] = useState('');
   const [urlTitle, setUrlTitle] = useState('');
   const [urlValue, setUrlValue] = useState('');
@@ -357,6 +342,7 @@ function ConfiguredMusicPlayer() {
   useEffect(() => {
     if (enhancementSupported || volumePercent <= 100) return;
     setVolumePercent(100);
+    setEcoCookie(ECO_STORAGE_KEYS.cookieMusicVolume, '100', 180);
     if (audio.current) audio.current.volume = 1;
   }, [enhancementSupported, volumePercent]);
 
@@ -1019,6 +1005,7 @@ function ConfiguredMusicPlayer() {
   const toggleMute = () => {
     const muted = !isMuted;
     setIsMuted(muted);
+    setEcoCookie(ECO_STORAGE_KEYS.cookieMusicMuted, String(muted), 180);
     if (audio.current) audio.current.muted = muted;
     if (syncConnection.current) sendSyncCommand({ type: muted ? 'mute' : 'unmute' });
   };
@@ -1067,24 +1054,6 @@ function ConfiguredMusicPlayer() {
       />
       {isOpen && (
         <section className="playlist-popover" aria-label="Music library">
-          {showMusicTutorial && (
-            <div className="music-tutorial" role="dialog" aria-labelledby="music-tutorial-title">
-              <style>{`.music-tutorial { display: grid; gap: 0.65rem; margin-bottom: 0.8rem; padding: 0.9rem; border: 1px solid var(--accent-border); border-radius: 0.7rem; background: var(--bg-raised, rgba(11, 13, 19, 0.98)); } .music-tutorial h3, .music-tutorial p { margin: 0; } .music-tutorial-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; } .music-tutorial-skip { justify-self: start; padding: 0.25rem 0; border: 0; background: transparent; color: var(--muted); font: inherit; text-decoration: underline; cursor: pointer; }`}</style>
-              <h3 id="music-tutorial-title">Listen together</h3>
-              <p>Create a room or enter a friend's pairing code in Share/connect first, then add music you have permission to share.</p>
-              <div className="music-tutorial-actions">
-                <button type="button" className="secondary-button" onClick={() => {
-                  setActiveLibraryTab('add');
-                  setShowMusicTutorial(false);
-                }}>Add music to share</button>
-                <button type="button" className="secondary-button" onClick={() => {
-                  setActiveLibraryTab('share');
-                  setShowMusicTutorial(false);
-                }}>Enter a friend's pairing code</button>
-              </div>
-              <button type="button" className="music-tutorial-skip" onClick={() => setShowMusicTutorial(false)}>Skip tutorial</button>
-            </div>
-          )}
           <div className="playlist-heading">
             <div>
               <span className="eyebrow">YOUR LISTENING SPACE</span>
@@ -1199,7 +1168,11 @@ function ConfiguredMusicPlayer() {
         <button type="button" className="play-button" aria-label={isPlaying ? 'Pause music' : needsResume ? 'Resume music' : 'Play music'} title={isPlaying ? 'Pause' : needsResume ? 'Resume' : 'Play'} disabled={!activeTrack} onClick={togglePlayback}>{isPlaying ? <Pause size={15} fill="currentColor" /> : <Play size={15} fill="currentColor" />}</button>
         <button type="button" className="player-icon" aria-label="Stop music" title="Stop" disabled={!activeTrack} onClick={stopPlayback}><Square size={14} fill="currentColor" /></button>
         <button type="button" className="player-icon" aria-label="Next track" title="Next track" disabled={tracks.length < 2} onClick={() => selectNextTrack(Boolean(audio.current && !audio.current.paused))}><SkipForward size={16} /></button>
-        <button type="button" className="player-icon shuffle-toggle" aria-label="Shuffle tracks" title="Shuffle tracks" aria-pressed={isShuffleEnabled} disabled={tracks.length < 2} onClick={() => setIsShuffleEnabled((enabled) => !enabled)}><Shuffle size={16} /></button>
+        <button type="button" className="player-icon shuffle-toggle" aria-label="Shuffle tracks" title="Shuffle tracks" aria-pressed={isShuffleEnabled} disabled={tracks.length < 2} onClick={() => {
+          const nextEnabled = !isShuffleEnabled;
+          setIsShuffleEnabled(nextEnabled);
+          setEcoCookie(ECO_STORAGE_KEYS.cookieMusicShuffle, String(nextEnabled), 180);
+        }}><Shuffle size={16} /></button>
       </div>
       <div className="volume-control">
         <button type="button" className="player-icon" aria-label={isMuted ? 'Unmute all paired players' : 'Mute all paired players'} title={isMuted ? 'Unmute all paired players' : 'Mute all paired players'} onClick={toggleMute}>
@@ -1216,6 +1189,7 @@ function ConfiguredMusicPlayer() {
             const nextPercent = Number(event.currentTarget.value);
             const boost = Math.max(0, Math.min(1, (nextPercent - 100) / 100));
             setVolumePercent(nextPercent);
+            setEcoCookie(ECO_STORAGE_KEYS.cookieMusicVolume, String(nextPercent), 180);
             if (audio.current) audio.current.volume = Math.min(nextPercent, 100) / 100;
             if (nextPercent > 100 && enhancementSupported && useNativePlayback) switchToEnhancedPlayback();
             else if (nextPercent > 100 && audioProcessingEnabled) enableAudioEnhancement(1 + boost * 9, boost * 18);
