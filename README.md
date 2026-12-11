@@ -1,11 +1,11 @@
-# Brandysocialsae Agency
+# Brandy Marketing Agency
 
 <p align="center">
-  <img src="public/assets/readme-banner.png" width="100%" alt="Brandysocialsae Agency: Brandysocialsae Agency is a creative studio portfolio focused on content creation, social media…" />
+  <img src="public/assets/readme-banner.png" width="100%" alt="Brandy marketing agency led by Khadija Chahmoud" />
 </p>
 
 <p align="center">
-  <img src="public/assets/avatar-placeholder.svg" width="220" alt="Brandysocialsae Agency monogram avatar" />
+  <img src="public/assets/avatar-placeholder.svg" width="220" alt="Brandy brand mark" />
 </p>
 
 <p align="center">
@@ -13,10 +13,11 @@
   <a href="https://github.com/brandysocialsae/brandysocialsae.github.io">Repository</a>
 </p>
 
-Brandysocialsae Agency is a creative studio portfolio focused on content
-creation, social media management, and human-first brand storytelling. The
-avatar in this repository is an editable monogram placeholder; replace it with
-approved Brandysocialsae artwork in `public/assets/avatar-placeholder.svg`.
+Brandy is a personalized marketing agency led by Khadija Chahmoud. It
+develops tailored strategies and delivers social media marketing, influencer
+and collaboration campaigns, branding, special projects, and real estate
+media production. The agency website also connects its creative offering with
+the HYPERSCALE ecosystem.
 
 ## GitHub contribution activity
 
@@ -84,11 +85,11 @@ it. Add only media approved for public display to this site.
 | 🦀 Rust | 12.5% | 0.8% | 1 | `.rs` | [Open](./starters/rust/README.md) |
 | 🐹 Go | 12.5% | 0.7% | 2 | `.go` | [Open](./starters/go/README.md) |
 | 🐍 Python | 12.5% | 1.7% | 4 | `.py` | [Open](./starters/python/README.md) |
-| 🔷 TypeScript | 12.5% | 56.8% | 33 | `.ts, .tsx` | [Open](./starters/typescript/README.md) |
+| 🔷 TypeScript | 12.5% | 57.0% | 33 | `.ts, .tsx` | [Open](./starters/typescript/README.md) |
 | ⚡ JavaScript | 12.5% | 9.2% | 6 | `.js, .mjs, .cjs` | [Open](./starters/javascript/README.md) |
 | 🗃️ SQL | 12.5% | 0.9% | 6 | `.sql` | [Open](./starters/sql/README.md) |
-| 🎨 CSS | 12.5% | 29.3% | 7 | `.css` | [Open](./starters/css/README.md) |
-| 🌐 HTML | 12.5% | 0.6% | 2 | `.html, .htm` | [Open](./starters/html/README.md) |
+| 🎨 CSS | 12.5% | 29.2% | 7 | `.css` | [Open](./starters/css/README.md) |
+| 🌐 HTML | 12.5% | 0.5% | 2 | `.html, .htm` | [Open](./starters/html/README.md) |
 <!-- language-metrics:end -->
 
 ## License and security

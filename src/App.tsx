@@ -40,6 +40,8 @@ const PROFILE_URL = 'https://github.com/brandysocialsae';
 const REPOSITORIES_URL = `${PROFILE_URL}?tab=repositories`;
 const PROTECTED_USERS_URL = '/protectedUSERS_root_path_secure/';
 const SOURCE_URL = 'https://github.com/brandysocialsae/brandysocialsae.github.io';
+const INSTAGRAM_URL = 'https://www.instagram.com/p/DOD6z-xgfxf/?img_index=1';
+const ECO_REPOSITORY_URL = 'https://github.com/simoouahbiGHALINOA/HYPERSCALE-ecosystem';
 
 function ThemeModeIcon({ className = '' }: { className?: string }) {
   return (
@@ -72,9 +74,10 @@ function EcoHeader({
         <button className="icon-button toggle-button" type="button" onClick={onToggleLeft} aria-label="Toggle navigation" aria-expanded={leftOpen} title="Toggle navigation (Ctrl+B)">
           {leftOpen ? <PanelLeftClose size={19} /> : <PanelLeftOpen size={19} />}
         </button>
-        <a className="header-link github-link repositories-link" href={REPOSITORIES_URL} target="_blank" rel="noreferrer" aria-label="View repositories for brandysocialsae"><ThemeModeIcon className="header-logo-icon" /><span className="repository-label">brandysocialsae</span></a>
+        <a className="header-link github-link repositories-link" href="/" aria-label="Brandy home"><ThemeModeIcon className="header-logo-icon" /><span className="repository-label">BRANDY</span></a>
         <nav className="header-nav" aria-label="Main navigation">
           <a href="/">Home</a>
+          <a href="/#services">Services</a>
           <a href="/blog.html">Stories</a>
           <a href="/about.html">About</a>
           <a href="/timeline.html">Timeline</a>
@@ -101,6 +104,7 @@ function EcoLeftSidebar({ open, onClose }: { open: boolean; onClose: () => void 
           <div className="sidebar-section-label">Navigation</div>
           <nav className="sidebar-nav" aria-label="ECO pages">
             <a href="/" className="sidebar-link"><House size={18} /><span>Home</span><ChevronRight size={15} /></a>
+            <a href="/#services" className="sidebar-link"><Info size={18} /><span>Our services</span></a>
             <a href="/about.html" className="sidebar-link"><Info size={18} /><span>About</span></a>
             <a href="/timeline.html" className="sidebar-link"><Clock3 size={18} /><span>Work timeline</span></a>
             <a href="/#languages" className="sidebar-link"><Code2 size={18} /><span>Languages &amp; starters</span></a>
@@ -112,7 +116,7 @@ function EcoLeftSidebar({ open, onClose }: { open: boolean; onClose: () => void 
             <a href="https://simoouahbi.github.io/instagram-automation.html" className="sidebar-link" target="_blank" rel="noreferrer"><Instagram size={18} /><span>Instagram Agent</span></a>
             <a href="https://simoouahbi.github.io/reddit-automation.html" className="sidebar-link" target="_blank" rel="noreferrer"><MessageCircle size={18} /><span>Reddit Agent</span></a>
           </nav>
-          <p className="sidebar-footnote">A starting point for the Brandysocialsae Agency digital presence.</p>
+          <p className="sidebar-footnote">Brandy · Personalized marketing for brands and experts.</p>
         </div>
         <button type="button" className="sidebar-close icon-button" aria-label="Close navigation" onClick={onClose}><X size={18} /></button>
       </aside>
@@ -159,7 +163,7 @@ function EcoRightSidebar({
             <a className="setting-action" href={`${SOURCE_URL}/blob/main/SECURITY.md`} target="_blank" rel="noreferrer"><ShieldCheck size={17} /><span>Security policy</span><ArrowUpRight size={14} /></a>
             <a className="setting-action" href={`${SOURCE_URL}/blob/main/TERMS.md`} target="_blank" rel="noreferrer"><CircleHelp size={17} /><span>Terms</span><ArrowUpRight size={14} /></a>
           </section>
-          <a href={SOURCE_URL} target="_blank" rel="noreferrer" className="settings-version">Brandysocialsae Agency project source <ArrowUpRight size={13} /></a>
+          <a href={SOURCE_URL} target="_blank" rel="noreferrer" className="settings-version">Brandy project source <ArrowUpRight size={13} /></a>
         </div>
       </aside>
     </>
@@ -184,28 +188,28 @@ function HomePage() {
     <main id="main" className="page-main" tabIndex={-1}>
       <section className="hero-section">
         <div className="hero-content">
-          <p className="eyebrow">CREATIVE STRATEGY · SOCIAL MEDIA · BRAND STORYTELLING</p>
+          <p className="eyebrow">PERSONALIZED MARKETING · DUBAI &amp; UAE · GLOBAL ECOSYSTEM</p>
           <div className="hero-heading-row">
-            <h1>Hi, I’m <span>Brandy Social SAE.</span> <span className="gradient-text">I create thoughtful brand stories.</span></h1>
+            <h1><span>Brandy.</span> <span className="gradient-text">Built for meaningful growth.</span></h1>
             <button
               className="hero-avatar-button"
               type="button"
               onClick={() => setIsAvatarOpen(true)}
-              aria-label="Enlarge the Brandysocialsae avatar"
+              aria-label="Enlarge the Brandy brand mark"
             >
               <img
                 className="hero-avatar"
                 src="/assets/avatar-placeholder.svg"
-                alt="Brandysocialsae Agency monogram avatar"
+                alt="Brandy brand mark"
               />
             </button>
           </div>
-          <p className="hero-subtitle">Brandysocialsae Agency helps brands build a thoughtful, consistent digital presence through creative content and social media.</p>
+          <p className="hero-subtitle">Led by Khadija Chahmoud, Brandy develops tailored strategies and delivers social media, influencer marketing, branding, special projects, and real estate media production.</p>
           <div className="hero-actions standardized-actions">
-            <a className="primary-button logo-button hero-cta" href="https://0661619230.com"><ThemeModeIcon /> 0661619230.com <ArrowUpRight size={16} /></a>
-            <a className="secondary-button hero-cta" href={PROFILE_URL} target="_blank" rel="noreferrer"><Github size={16} /> GitHub profile <ArrowUpRight size={15} /></a>
-            <a className="secondary-button hero-cta" href="/about.html"><Info size={16} /> About <ArrowUpRight size={15} /></a>
-            <a className="secondary-button hero-cta" href="/music.html"><AudioLines size={16} /> Music <ArrowUpRight size={15} /></a>
+            <a className="primary-button hero-cta" href="#contact-section">Start a project <ArrowUpRight size={16} /></a>
+            <a className="secondary-button hero-cta" href="#services">Explore our services <ChevronRight size={15} /></a>
+            <a className="secondary-button hero-cta" href={INSTAGRAM_URL} target="_blank" rel="noreferrer"><Instagram size={16} /> Instagram <ArrowUpRight size={15} /></a>
+            <a className="secondary-button hero-cta" href={ECO_REPOSITORY_URL} target="_blank" rel="noreferrer"><ThemeModeIcon /> ECO Ecosystem <ArrowUpRight size={15} /></a>
           </div>
            <SocialFollowWidget />
           <p className="hero-caption">Clear strategy · thoughtful content · lasting connection</p>
@@ -224,7 +228,7 @@ function HomePage() {
             if (event.target === event.currentTarget) setIsAvatarOpen(false);
           }}
         >
-          <div className="avatar-lightbox-dialog" role="dialog" aria-modal="true" aria-label="Brandysocialsae avatar">
+          <div className="avatar-lightbox-dialog" role="dialog" aria-modal="true" aria-label="Brandy brand mark">
             <button
               className="avatar-lightbox-close"
               type="button"
@@ -234,24 +238,27 @@ function HomePage() {
             >
               <X size={24} />
             </button>
-            <img src="/assets/avatar-placeholder.svg" alt="Brandysocialsae Agency monogram avatar" />
+            <img src="/assets/avatar-placeholder.svg" alt="Brandy brand mark" />
           </div>
         </div>
       )}
 
-      <section className="content-section intro-section" id="ecosystem">
-        <div className="section-heading"><span className="eyebrow">THE APPROACH</span><h2>People first. Stories with purpose.</h2><p>We help brands bring their story to life with thoughtful content, a clear voice, and a consistent social presence.</p></div>
+      <section className="content-section intro-section" id="services">
+        <div className="section-heading"><span className="eyebrow">OUR SERVICES</span><h2>Strategy, creativity, and technology in one agency.</h2><p>We start with your goals, then combine brand expertise and ecosystem-powered tools to build lasting growth.</p></div>
         <div className="feature-grid">
-          <article className="feature-card"><span className="feature-icon">◈</span><h3>Content creation</h3><p>Develop thoughtful content around a brand’s voice, story, and audience.</p></article>
-          <article className="feature-card"><span className="feature-icon">✳</span><h3>Social media management</h3><p>Build a consistent and considered presence that feels true to the people behind it.</p></article>
-          <article className="feature-card"><span className="feature-icon">♫</span><h3>Brand storytelling</h3><p>Find the human details that make a brand memorable and worth connecting with.</p></article>
+          <article className="feature-card"><span className="feature-icon">01</span><h3>Strategy Development</h3><p>Tailored marketing strategies aligned with your goals and built for long-term success.</p></article>
+          <article className="feature-card"><span className="feature-icon">02</span><h3>Social Media Marketing</h3><p>Campaigns and content that help your brand stand out and connect with the right audience.</p></article>
+          <article className="feature-card"><span className="feature-icon">03</span><h3>Branding</h3><p>Strong, memorable brand identities with a clear voice, visual system, and lasting impression.</p></article>
+          <article className="feature-card"><span className="feature-icon">04</span><h3>Special Projects</h3><p>Unique ideas and bold campaigns that transform your vision into an execution-ready experience.</p></article>
+          <article className="feature-card"><span className="feature-icon">05</span><h3>Real Estate Media Production</h3><p>Photography, video, and virtual tours that showcase properties in their best light and attract the right buyers.</p></article>
+          <article className="feature-card"><span className="feature-icon">06</span><h3>Influencer &amp; Collaboration</h3><p>Creator partnerships and collaborations designed around relevant audiences, trust, and measurable impact.</p></article>
         </div>
       </section>
 
       <TimelineVideo />
       <section className="content-section source-section" id="ecosystem-source">
-        <div><span className="eyebrow">OUR CREATIVE PROCESS</span><h2>Ideas shaped into meaningful stories.</h2><p>From the first concept to a consistent social presence, every detail should support the brand and the people it serves.</p></div>
-        <a className="secondary-button" href="/timeline.html">Explore work highlights <ArrowUpRight size={15} /></a>
+        <div><span className="eyebrow">THE ECO ECOSYSTEM</span><h2>Creative services meet powerful digital systems.</h2><p>Brandy can collaborate with the HYPERSCALE ecosystem across AI, analytics, cloud, chat, marketplace, payments, search, streaming, and connected digital products.</p></div>
+        <a className="secondary-button" href={ECO_REPOSITORY_URL} target="_blank" rel="noreferrer">Explore the ecosystem <ArrowUpRight size={15} /></a>
       </section>
 
       <LanguageShowcase />
@@ -267,10 +274,10 @@ function HomePage() {
       </section>
 
       <section className="content-section source-section" id="contact-section">
-        <div><span className="eyebrow">LET’S CONNECT</span><h2>Real stories start with a conversation.</h2><p>Contact details will be added here. In the meantime, visit the agency’s GitHub profile.</p></div>
+        <div><span className="eyebrow">LET’S CONNECT</span><h2>We tell your brand’s story, vertically.</h2><p>Brandy and Khadija Chahmoud are ready to discuss your strategy, campaign, collaboration, or next special project.</p></div>
         <div className="hero-actions">
-          <a className="secondary-button" href={PROFILE_URL} target="_blank" rel="noreferrer"><Github size={17} /> Brandysocialsae on GitHub <ArrowUpRight size={15} /></a>
-          <a className="secondary-button logo-button" href="https://github.com/simoouahbiGHALINOA/HYPERSCALE-ecosystem" target="_blank" rel="noreferrer"><ThemeModeIcon /> View ECO Projects <ArrowUpRight size={15} /></a>
+          <a className="primary-button" href={INSTAGRAM_URL} target="_blank" rel="noreferrer"><Instagram size={17} /> Start a conversation <ArrowUpRight size={15} /></a>
+          <a className="secondary-button logo-button" href={ECO_REPOSITORY_URL} target="_blank" rel="noreferrer"><ThemeModeIcon /> View ECO Projects <ArrowUpRight size={15} /></a>
         </div>
       </section>
     </main>
@@ -281,9 +288,9 @@ function AboutPage() {
   return (
     <main id="main" className="page-main about-page" tabIndex={-1}>
       <section className="about-hero">
-        <span className="eyebrow">ABOUT BRANDYSOCIALSAE AGENCY</span>
-        <h1>Stories that make brands feel <span className="gradient-text">human.</span></h1>
-        <p>Brandysocialsae Agency is a creative studio focused on content creation, social media management, and human-first brand storytelling.</p>
+        <span className="eyebrow">ABOUT BRANDY · KHADIJA CHAHMOUD</span>
+        <h1>Personalized marketing for ambitious <span className="gradient-text">brands.</span></h1>
+        <p>Brandy is a marketing agency led by Khadija Chahmoud. We combine focused strategy, creative execution, and ecosystem technology to help brands and experts grow.</p>
         <div className="hero-actions">
           <a className="primary-button" href="/#contact-section">Contact the agency <ArrowUpRight size={16} /></a>
           <a className="secondary-button" href={PROFILE_URL} target="_blank" rel="noreferrer"><Github size={16} /> GitHub <ArrowUpRight size={15} /></a>
@@ -313,7 +320,7 @@ function EcoFooter({ onCloseSidebars }: { onCloseSidebars: () => void }) {
   }, []);
   return (
     <footer className="eco-footer" onClick={onCloseSidebars}>
-      <span className="footer-license">Brandysocialsae Agency · Website preview</span>
+      <span className="footer-license">Brandy · Marketing Agency · Dubai &amp; UAE</span>
       <MusicPlayer />
       <a className="footer-github-link" href={REPOSITORIES_URL} target="_blank" rel="noreferrer" aria-label="View all GitHub repositories">
         <Github size={19} />
@@ -398,12 +405,12 @@ export default function App() {
     document.title = isMusic
       ? 'Music Library'
       : isProtectedUsers
-      ? 'Protected Users | Brandysocialsae Agency'
+      ? 'Protected Users | Brandy'
       : isTimeline
-        ? 'Work Timeline | Brandysocialsae Agency'
+        ? 'Work Timeline | Brandy'
         : isAbout
-          ? 'About | Brandysocialsae Agency'
-          : 'Brandysocialsae Agency';
+          ? 'About | Brandy'
+          : 'Brandy | Marketing Agency';
     try {
       window.localStorage.setItem(ECO_STORAGE_KEYS.theme, theme);
       setEcoCookie(ECO_STORAGE_KEYS.cookieTheme, theme);
