@@ -1,7 +1,7 @@
 # Brandysocialsae Agency
 
 <p align="center">
-  <img src="public/assets/readme-banner.png" width="100%" alt="Brandysocialsae Agency: Brandysocialsae Agency is a creative studio portfolio focused on content creation, social media…" />
+  <a href="public/assets/readme-banner.png"><img src="public/assets/readme-banner.gif" width="100%" alt="Brandysocialsae Agency: Brandysocialsae Agency is a creative studio portfolio focused on content creation, social media…" /></a>
 </p>
 
 <p align="center">
