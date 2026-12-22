@@ -215,8 +215,6 @@ function HomePage() {
       </section>
       <ContributionWeekEmbed
         site="brandysocialsae"
-        repository="brandysocialsae/brandysocialsae.github.io"
-        branch="main"
       />
       {isAvatarOpen && (
         <div
