@@ -32,6 +32,7 @@ import PwaInstallButton from './components/PwaInstallButton';
 import LanguageShowcase from './components/LanguageShowcase';
 import TimelineVideo from './components/TimelineVideo';
 import TimelinePage from './TimelinePage';
+import TrustedFriendsPage from './TrustedFriendsPage';
 import MusicPage from './MusicPage';
 import ProtectedUsersPage from './protectedUSERS_root_path_secure/ProtectedUsersPage';
 import RedditAutomationPage from './RedditAutomationPage';
@@ -342,6 +343,7 @@ export default function App() {
     }
   });
   const isAbout = pathname.endsWith('/about.html');
+  const isTrustedFriends = pathname.endsWith('/trusted-friends.html');
   const isTimeline = pathname.endsWith('/timeline.html');
   const isMusic = pathname.endsWith('/music.html');
   const isInstagramAutomation = pathname.endsWith('/instagram-automation.html');
@@ -399,7 +401,7 @@ export default function App() {
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
-    document.title = isMusic
+    document.title = isTrustedFriends ? 'Trusted Friends & Social Sites | Ecosystem' : isMusic
       ? 'Music Library'
       : isProtectedUsers
       ? 'Protected Users | Brandysocialsae Agency'
@@ -469,7 +471,7 @@ export default function App() {
         />
         <div className="main-container">
           <EcoLeftSidebar open={leftOpen} onClose={() => closeSidebar('left')} />
-          {isMusic ? <MusicPage /> : isProtectedUsers ? <ProtectedUsersPage /> : isInstagramAutomation ? <InstagramAutomationPage /> : isRedditAutomation ? <RedditAutomationPage /> : isTimeline ? <TimelinePage /> : isAbout ? <AboutPage /> : <HomePage />}
+          {isMusic ? <MusicPage /> : isProtectedUsers ? <ProtectedUsersPage /> : isInstagramAutomation ? <InstagramAutomationPage /> : isRedditAutomation ? <RedditAutomationPage /> : isTimeline ? <TimelinePage /> : isAbout ? <AboutPage /> : isTrustedFriends ? <TrustedFriendsPage /> : <HomePage />}
           <EcoRightSidebar
             open={rightOpen}
             onClose={() => closeSidebar('right')}
